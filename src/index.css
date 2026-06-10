@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #CCDAD1;
+  --color-surface-hover: #bccbc0;
+  --color-sidebar: #38302E;
+  --color-sidebar-hover: #6F6866;
+  --color-sidebar-active: #9CAEA9;
+  --color-muted: #6F6866;
+  --color-muted-light: #788585;
+  --color-border: #788585;
+  --color-accent: #9CAEA9;
+  --color-accent-hover: #8b9d98;
+  --color-text: #38302E;
+  --color-text-muted: #6F6866;
+  --color-danger: #c75050;
+  --color-warning: #c9a84c;
+  --color-savings: #b8976a;
+}
+
+body {
+  @apply bg-surface text-text antialiased;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+#root {
+  @apply h-screen w-screen overflow-hidden;
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(1rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.2s ease-out;
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-scale-in {
+  animation: scale-in 0.15s ease-out;
+}
