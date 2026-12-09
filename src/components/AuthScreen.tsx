@@ -15,7 +15,7 @@ export const AuthScreen = () => {
     setError('');
     setLoading(true);
 
-    const { data, error: authError } = esLogin
+    const { error: authError } = esLogin
       ? await supabase.auth.signInWithPassword({ email, password })
       : await supabase.auth.signUp({ email, password });
 
@@ -23,11 +23,6 @@ export const AuthScreen = () => {
 
     if (authError) {
       setError(authError.message);
-      return;
-    }
-
-    if (!esLogin && !data.session) {
-      setError('Revisá tu correo para confirmar la cuenta antes de iniciar sesión');
     }
   };
 
